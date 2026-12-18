@@ -17,6 +17,14 @@
    - 存在多处占位符不匹配与机翻错译（如将字段名 `"amended_from"` 错译为 `"modified_from"`、将 `Rate` 统一译为“费率”等）。
 3. **官方 Docker 镜像默认缺少中文字体**：直接导出中文单据 PDF 容易出现方块乱码（`□□□`）。
 
+### 当前汉化覆盖率（叠加 `erpnext_zh` 后）
+
+| 应用（`version-16`） | 官方原版覆盖 | 叠加 `erpnext_zh` 后覆盖 | 占位符错误 |
+|---|---:|---:|---:|
+| `frappe`（9,925 条） | 61.10%（6,064） | **99.97%（9,922）** | **0** |
+| `erpnext`（12,724 条） | 83.93%（10,679） | **99.98%（12,722）** | **0** |
+| **合计（22,649 条）** | 73.92%（16,743） | **99.98%（22,644）** | **0** |
+
 **ERPNext-ZH 的目标**：让国内企业能够通过一条 `docker compose up -d` 命令，部署一个**完整中文、PDF 中文正常、原生支持 MCP (`/api/v2/mcp`)、可长期跟随官方 V16 升级**的 ERPNext。
 
 ---
@@ -82,9 +90,9 @@ docker compose up -d
 ### 方式二：在已有 Bench V16 环境中安装
 
 ```bash
-bench get-app https://github.com/your-org/erpnext-zh.git --branch main
+bench get-app https://github.com/nicocart/nexterp-zh.git --branch main
 bench --site your-site.localhost install-app erpnext_zh
-bench compile-po-to-mo
+bench --site your-site.localhost compile-po-to-mo
 bench --site your-site.localhost clear-cache
 ```
 

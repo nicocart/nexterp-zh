@@ -1,5 +1,5 @@
 x-customizable-image: &customizable_image
-  image: ${CUSTOM_IMAGE:-ghcr.io/your-org/erpnext-zh}:${CUSTOM_TAG:-v16}
+  image: ${CUSTOM_IMAGE:-ghcr.io/nicocart/nexterp-zh}:${CUSTOM_TAG:-v16}
   pull_policy: ${PULL_POLICY:-if_not_present}
   restart: ${RESTART_POLICY:-unless-stopped}
 
@@ -84,7 +84,7 @@ services:
 
   create-site:
     <<: *depends_on_configurator
-    image: ${CUSTOM_IMAGE:-ghcr.io/your-org/erpnext-zh}:${CUSTOM_TAG:-v16}
+    image: ${CUSTOM_IMAGE:-ghcr.io/nicocart/nexterp-zh}:${CUSTOM_TAG:-v16}
     pull_policy: ${PULL_POLICY:-if_not_present}
     restart: "no"
     entrypoint:
@@ -97,7 +97,7 @@ services:
         wait-for-it -t 120 redis-queue:6379;
         if [ -d "sites/$${SITE_NAME:-frontend}" ]; then
           echo "Site $${SITE_NAME:-frontend} already exists, ensuring erpnext_zh is compiled...";
-          bench compile-po-to-mo --force;
+          bench --site "$${SITE_NAME:-frontend}" compile-po-to-mo --force;
           bench --site "$${SITE_NAME:-frontend}" clear-cache;
         else
           bench new-site "$${SITE_NAME:-frontend}" \
@@ -108,7 +108,7 @@ services:
             --install-app erpnext \
             --install-app erpnext_zh \
             --set-default;
-          bench compile-po-to-mo --force;
+          bench --site "$${SITE_NAME:-frontend}" compile-po-to-mo --force;
           bench --site "$${SITE_NAME:-frontend}" clear-cache;
         fi
     environment:

@@ -56,7 +56,7 @@ docker compose up -d
 
 ```bash
 docker compose exec backend bench --site all migrate
-docker compose exec backend bench compile-po-to-mo --force
+docker compose exec backend bench --site all compile-po-to-mo --force
 docker compose exec backend bench --site all clear-cache
 docker compose restart backend queue-short queue-long scheduler
 ```
@@ -88,6 +88,6 @@ docker compose exec backend bench --site <site_name> migrate
 
 ## 五、常见问题排查
 
-1. **升级后部分界面仍为旧翻译**：检查是否已运行 `bench compile-po-to-mo --force` 与 `bench --site all clear-cache`，并强制刷新浏览器缓存。
+1. **升级后部分界面仍为旧翻译**：检查是否已运行 `bench --site all compile-po-to-mo --force` 与 `bench --site all clear-cache`，并强制刷新浏览器缓存。
 2. **国内服务器拉取 `ghcr.io` 较慢**：可在宿主机配置 Docker 镜像加速或从对应国内镜像仓库同步后替换 `.env` 中的 `CUSTOM_IMAGE`。
 3. **PDF 中文显示异常**：本仓库提供的自定义镜像已在基础层安装 `fonts-noto-cjk` 与 `fonts-wqy-zenhei`，自定义打印格式时请勿使用仅限 Windows 的专有字体名称而不加回退字体栈。
