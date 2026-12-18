@@ -1,0 +1,30 @@
+source,target,domain,context,notes
+Account,科目,accounting,,会计科目表通用译法
+Chart of Accounts,会计科目表,accounting,,
+Journal Entry,日记账分录,accounting,,
+Payment Entry,付款单,accounting,,包含收款/付款/内部转账
+Sales Invoice,销售发票,accounting,,
+Purchase Invoice,采购发票,accounting,,
+General Ledger,总账,accounting,,
+Trial Balance,试算平衡表,accounting,,
+Balance Sheet,资产负债表,accounting,,
+Profit and Loss Statement,利润表,accounting,,
+Cash Flow,现金流量表,accounting,,
+Accounts Receivable,应收账款,accounting,,
+Accounts Payable,应付账款,accounting,,
+Cost Center,成本中心,accounting,,
+Fiscal Year,会计年度,accounting,,
+Accounting Period,会计期间,accounting,,
+Posting Date,记账日期,accounting,,
+Due Date,到期日,accounting,,
+Debit,借方,accounting,,
+Credit,贷方,accounting,,
+Tax Category,税种分类,accounting,,
+Withholding Tax,代扣税,accounting,,
+Valuation Rate,估值单价,accounting,,库存/成本核算单价
+Rate,单价,accounting,Column of report,报表中金额前单价列应译为单价而非费率
+Tax Rate,税率,accounting,,
+Write Off,核销,accounting,,
+Reconciliation,对账,accounting,,
+Credit Note,贷项通知单,accounting,,销售退货/红字发票
+Debit Note,借项通知单,accounting,,采购退货/红字发票

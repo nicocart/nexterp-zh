@@ -1,0 +1,26 @@
+source,target,domain,context,notes
+Bill of Materials,物料清单,manufacturing,,简称为 BOM
+BOM,BOM（物料清单）,manufacturing,,
+BOM Creator,BOM 创建器,manufacturing,,V16 新增可视化 BOM 创建工具
+Work Order,生产工单,manufacturing,,
+Production Plan,生产计划,manufacturing,,
+Material Request,物料需求申请,manufacturing,,
+Job Card,工序流转卡,manufacturing,,车间工序报工卡片
+Operation,工序,manufacturing,,
+Workstation,工作中心,manufacturing,,或工位/设备工作台
+Routing,工艺路线,manufacturing,,
+Subcontracting Order,委外加工单,manufacturing,,
+Inward Subcontracting,受托加工,manufacturing,,V16 新增来料加工流程
+Stock Reservation,库存预留,manufacturing,,V16 生产/工单库存预留
+Work In Progress Warehouse,在制品仓,manufacturing,,
+Finished Goods Warehouse,成品仓,manufacturing,,
+Raw Material,原材料,manufacturing,,
+Scrap Item,废料/边角料,manufacturing,,
+Backflush,倒冲领料,manufacturing,,
+Capacity Planning,产能计划,manufacturing,,
+Lead Time,提前期,manufacturing,,
+Quality Inspection,质量检验,manufacturing,,
+Batch,批次,manufacturing,,
+Serial No,序列号,manufacturing,,
+Serial and Batch Bundle,序列号与批次包,manufacturing,,
+Traceability,追溯,manufacturing,,

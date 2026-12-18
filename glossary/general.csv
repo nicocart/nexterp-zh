@@ -1,0 +1,23 @@
+source,target,domain,context,notes
+Submit,提交,general,,Frappe 单据过账动作
+Cancel,作废,general,,已提交单据冲销作废
+Amend,修订,general,,对已作废单据发起修订
+Draft,草稿,general,,
+Submitted,已提交,general,,
+Cancelled,已作废,general,,
+Completed,已完成,general,,
+Closed,已关闭,general,,
+Overdue,已逾期,general,,
+To Deliver and Bill,待发货及开票,general,,
+To Receive and Bill,待收货及开票,general,,
+Workspace,工作区,general,,
+Role Permissions Manager,角色权限管理器,general,,
+System Settings,系统设置,general,,
+Print Format,打印格式,general,,
+Customize Form,自定义表单,general,,
+Custom Field,自定义字段,general,,
+Data Import,数据导入,general,,
+Naming Series,编号规则,general,,
+Workflow,审批流,general,,
+Dashboard,仪表盘,general,,
+Enable MCP,启用 MCP,general,,Frappe V16 系统设置 AI Agents 开关

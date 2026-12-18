@@ -1,0 +1,71 @@
+name: Sync Upstream V16 Translations
+
+on:
+  schedule:
+    - cron: "0 2 * * 1" # Weekly on Monday 02:00 UTC
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: "Upstream Frappe/ERPNext branch"
+        default: "version-16"
+      use_llm:
+        description: "Enable LLM incremental translation (requires OPENAI_API_KEY secret)"
+        type: boolean
+        default: false
+      max_llm_items:
+        description: "Max items to translate via LLM per run"
+        default: "100"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync-translations:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch upstream V16 POT/PO and extract delta
+        run: |
+          python scripts/extract.py \
+            --branch "${{ github.event.inputs.branch || 'version-16' }}" \
+            --cache-dir .cache/upstream \
+            --overlay erpnext_zh/locale/zh.po \
+            --out .cache/todo.json
+
+      - name: Generate coverage report
+        run: |
+          python scripts/coverage.py \
+            --pair "frappe|.cache/upstream/frappe/locale/main.pot|.cache/upstream/frappe/locale/zh.po" \
+            --pair "erpnext|.cache/upstream/erpnext/locale/main.pot|.cache/upstream/erpnext/locale/zh.po" \
+            --overlay erpnext_zh/locale/zh.po \
+            --md-out .cache/coverage.md
+
+      - name: Run incremental glossary and optional AI translation
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_BASE_URL: ${{ vars.OPENAI_BASE_URL || 'https://api.openai.com/v1' }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL || 'gpt-4o-mini' }}
+        run: |
+          ARGS="--todo .cache/todo.json --po erpnext_zh/locale/zh.po --glossary-dir glossary"
+          if [ "${{ github.event.inputs.use_llm }}" = "true" ] && [ -n "$OPENAI_API_KEY" ]; then
+            ARGS="$ARGS --use-llm --max-llm-items ${{ github.event.inputs.max_llm_items || '100' }}"
+          fi
+          python scripts/translate.py $ARGS
+
+      - name: Validate updated PO catalog
+        run: python scripts/validate.py erpnext_zh/locale/zh.po --glossary-dir glossary --fail-on-empty
+
+      - name: Create Pull Request if translations changed
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: "l10n(zh): sync and fill upstream v16 translations"
+          title: "l10n(zh): sync upstream v16 translations"
+          body-path: .cache/coverage.md
+          branch: chore/sync-v16-translations
+          delete-branch: true

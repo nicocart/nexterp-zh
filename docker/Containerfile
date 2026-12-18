@@ -1,0 +1,36 @@
+# syntax=docker/dockerfile:1
+
+ARG ERPNEXT_VERSION=v16.64.0
+FROM frappe/erpnext:${ERPNEXT_VERSION}
+
+LABEL org.opencontainers.image.title="ERPNext-ZH (v16)"
+LABEL org.opencontainers.image.description="ERPNext v16 with Simplified Chinese localization and CJK PDF fonts"
+LABEL org.opencontainers.image.licenses="GPL-3.0-or-later"
+
+USER root
+
+# Install Simplified Chinese fonts for Chromium Headless & wkhtmltopdf PDF rendering
+RUN apt-get update \
+    && DEBIAN_FRONTEND=noninteractive apt-get install --no-install-recommends -y \
+        fonts-noto-cjk \
+        fonts-wqy-zenhei \
+        fontconfig \
+    && fc-cache -fv \
+    && rm -rf /var/lib/apt/lists/*
+
+USER frappe
+WORKDIR /home/frappe/frappe-bench
+
+# Copy erpnext_zh app into bench apps directory
+COPY --chown=frappe:0 . /home/frappe/frappe-bench/apps/erpnext_zh
+
+# Install app in editable mode and compile Gettext .po -> .mo into image assets layer
+RUN /home/frappe/frappe-bench/env/bin/pip install --no-cache-dir --no-deps -e /home/frappe/frappe-bench/apps/erpnext_zh \
+    && printf "frappe\nerpnext\nerpnext_zh\n" > /home/frappe/frappe-bench/sites/apps.txt \
+    && mkdir -p /home/frappe/frappe-bench/sites/assets \
+    && ln -sfn /home/frappe/frappe-bench/assets/* /home/frappe/frappe-bench/sites/assets/ \
+    && bench compile-po-to-mo --force \
+    && mkdir -p /home/frappe/frappe-bench/assets/locale \
+    && cp -r /home/frappe/frappe-bench/sites/assets/locale/* /home/frappe/frappe-bench/assets/locale/ \
+    && rm -rf /home/frappe/frappe-bench/sites/assets \
+    && chmod -R g=u /home/frappe/frappe-bench/apps/erpnext_zh /home/frappe/frappe-bench/assets

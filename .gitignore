@@ -1,0 +1,33 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.mo
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local env & secrets
+.env
+*.pem
+*.key
+
+# Temporary upstream cache & reports
+.cache/
+upstream/
+*.log
+.pytest_cache/
+.ruff_cache/
