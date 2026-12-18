@@ -75,3 +75,52 @@ def test_extract_translate_and_coverage_pipeline(tmp_path: Path) -> None:
     assert report.covered == 2
     assert report.missing == 0
     assert report.placeholder_errors == 0
+
+
+def test_code_level_scan_catches_pot_gaps(tmp_path: Path) -> None:
+    repo_root = tmp_path / "erpnext"
+    pkg_dir = repo_root / "erpnext" / "setup"
+    pkg_dir.mkdir(parents=True)
+
+    (pkg_dir / "setup_wizard.js").write_text(
+        'let x = __("Connect AI");\n'
+        'let f = { fieldtype: "Select", options: ["", "Retail", "Wholesale / Distribution"] };\n',
+        encoding="utf-8",
+    )
+    (pkg_dir / "sample_dt.json").write_text(
+        json.dumps(
+            {
+                "doctype": "DocType",
+                "name": "MCP Access Role",
+                "fields": [
+                    {"label": "Additional Allowed MCP Roles", "fieldtype": "Table"},
+                    {"label": "Naming", "fieldtype": "Select", "options": "ACC-SINV-.YYYY.-\nManual"},
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    pot_path = tmp_path / "main.pot"
+    upstream_po_path = tmp_path / "zh.po"
+    overlay_po_path = tmp_path / "overlay.po"
+    pot_path.write_text('msgid ""\nmsgstr ""\n', encoding="utf-8")
+    upstream_po_path.write_text('msgid ""\nmsgstr ""\n', encoding="utf-8")
+    overlay_po_path.write_text('msgid ""\nmsgstr ""\n', encoding="utf-8")
+
+    todo = extract_todo_items(
+        {"erpnext": (pot_path, upstream_po_path)},
+        overlay_po_path=overlay_po_path,
+        repo_dirs={"erpnext": repo_root},
+    )
+    msgids = {item["msgid"] for item in todo}
+    assert {
+        "Connect AI",
+        "Retail",
+        "Wholesale / Distribution",
+        "MCP Access Role",
+        "Additional Allowed MCP Roles",
+        "Manual",
+    } <= msgids
+    assert "ACC-SINV-.YYYY.-" not in msgids
+

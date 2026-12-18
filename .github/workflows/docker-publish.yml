@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       erpnext_version:
-        description: "Base frappe/erpnext image tag"
+        description: "Optional override for base frappe/erpnext image tag (leave default to use docker/Containerfile)"
         default: "v16.64.0"
 
 permissions:
@@ -33,6 +33,16 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Resolve base image tag
+        id: base
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "${{ github.event.inputs.erpnext_version }}" ]; then
+            echo "erpnext_version=${{ github.event.inputs.erpnext_version }}" >> "$GITHUB_OUTPUT"
+          else
+            VER=$(grep -E '^ARG ERPNEXT_VERSION=' docker/Containerfile | head -n1 | cut -d= -f2)
+            echo "erpnext_version=${VER}" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Extract metadata
         id: meta
         uses: docker/metadata-action@v5
@@ -51,7 +61,7 @@ jobs:
           platforms: linux/amd64
           push: ${{ github.event_name != 'pull_request' }}
           build-args: |
-            ERPNEXT_VERSION=${{ github.event.inputs.erpnext_version || 'v16.64.0' }}
+            ERPNEXT_VERSION=${{ steps.base.outputs.erpnext_version }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha

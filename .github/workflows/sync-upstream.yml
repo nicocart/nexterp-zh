@@ -9,12 +9,12 @@ on:
         description: "Upstream Frappe/ERPNext branch"
         default: "version-16"
       use_llm:
-        description: "Enable LLM incremental translation (requires OPENAI_API_KEY secret)"
+        description: "Enable LLM incremental translation (auto-enabled on schedule if OPENAI_API_KEY is set)"
         type: boolean
-        default: false
+        default: true
       max_llm_items:
         description: "Max items to translate via LLM per run"
-        default: "100"
+        default: "200"
 
 permissions:
   contents: write
@@ -30,19 +30,20 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Fetch upstream V16 POT/PO and extract delta
+      - name: Fetch upstream V16 repos and extract POT + code-level delta
         run: |
           python scripts/extract.py \
             --branch "${{ github.event.inputs.branch || 'version-16' }}" \
-            --cache-dir .cache/upstream \
+            --fetch-code \
+            --repo-cache-dir .cache/repos \
             --overlay erpnext_zh/locale/zh.po \
             --out .cache/todo.json
 
       - name: Generate coverage report
         run: |
           python scripts/coverage.py \
-            --pair "frappe|.cache/upstream/frappe/locale/main.pot|.cache/upstream/frappe/locale/zh.po" \
-            --pair "erpnext|.cache/upstream/erpnext/locale/main.pot|.cache/upstream/erpnext/locale/zh.po" \
+            --pair "frappe|.cache/repos/frappe/frappe/locale/main.pot|.cache/repos/frappe/frappe/locale/zh.po" \
+            --pair "erpnext|.cache/repos/erpnext/erpnext/locale/main.pot|.cache/repos/erpnext/erpnext/locale/zh.po" \
             --overlay erpnext_zh/locale/zh.po \
             --md-out .cache/coverage.md
 
@@ -53,13 +54,23 @@ jobs:
           OPENAI_MODEL: ${{ vars.OPENAI_MODEL || 'gpt-4o-mini' }}
         run: |
           ARGS="--todo .cache/todo.json --po erpnext_zh/locale/zh.po --glossary-dir glossary"
-          if [ "${{ github.event.inputs.use_llm }}" = "true" ] && [ -n "$OPENAI_API_KEY" ]; then
-            ARGS="$ARGS --use-llm --max-llm-items ${{ github.event.inputs.max_llm_items || '100' }}"
+          WANT_LLM="${{ github.event_name == 'schedule' && 'true' || github.event.inputs.use_llm }}"
+          if [ "$WANT_LLM" = "true" ] && [ -n "$OPENAI_API_KEY" ]; then
+            ARGS="$ARGS --use-llm --max-llm-items ${{ github.event.inputs.max_llm_items || '200' }}"
           fi
           python scripts/translate.py $ARGS
 
       - name: Validate updated PO catalog
         run: python scripts/validate.py erpnext_zh/locale/zh.po --glossary-dir glossary --fail-on-empty
+
+      - name: Upload pending delta & coverage artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: upstream-sync-report
+          path: |
+            .cache/todo.json
+            .cache/coverage.md
+          retention-days: 14
 
       - name: Create Pull Request if translations changed
         uses: peter-evans/create-pull-request@v7

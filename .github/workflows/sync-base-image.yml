@@ -1,0 +1,118 @@
+name: Sync Upstream Base Image (V16)
+
+on:
+  schedule:
+    - cron: "0 3 * * 1" # Weekly on Monday 03:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  check-upstream-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check latest v16 frappe/erpnext release and Docker Hub tag
+        id: check
+        run: |
+          python - <<'PY'
+          import json
+          import re
+          import urllib.request
+          from pathlib import Path
+
+          def get_json(url):
+              req = urllib.request.Request(url, headers={"User-Agent": "erpnext-zh-release-sync/0.1"})
+              with urllib.request.urlopen(req, timeout=30) as resp:
+                  return json.loads(resp.read().decode("utf-8"))
+
+          releases = get_json("https://api.github.com/repos/frappe/erpnext/releases?per_page=30")
+          v16_tags = []
+          for rel in releases:
+              if rel.get("draft") or rel.get("prerelease"):
+                  continue
+              tag = rel.get("tag_name", "")
+              m = re.fullmatch(r"v(16)\.(\d+)\.(\d+)", tag)
+              if m:
+                  v16_tags.append((tuple(int(x) for x in m.groups()), tag))
+
+          if not v16_tags:
+              raise SystemExit("No stable v16.x.y release found in frappe/erpnext")
+
+          v16_tags.sort(reverse=True)
+          latest_tag = None
+          for _, candidate in v16_tags:
+              try:
+                  get_json(f"https://hub.docker.com/v2/repositories/frappe/erpnext/tags/{candidate}")
+                  latest_tag = candidate
+                  break
+              except Exception:
+                  continue
+
+          if not latest_tag:
+              raise SystemExit("Latest v16 release tag is not yet available on Docker Hub")
+
+          containerfile = Path("docker/Containerfile")
+          text = containerfile.read_text(encoding="utf-8")
+          m = re.search(r"^ARG ERPNEXT_VERSION=(v16\.\d+\.\d+)\s*$", text, re.MULTILINE)
+          if not m:
+              raise SystemExit("Could not locate ARG ERPNEXT_VERSION in docker/Containerfile")
+
+          current_tag = m.group(1)
+          print(f"Current: {current_tag}, Latest available: {latest_tag}")
+
+          changed = latest_tag != current_tag
+          if changed:
+              containerfile.write_text(
+                  re.sub(
+                      r"^ARG ERPNEXT_VERSION=v16\.\d+\.\d+\s*$",
+                      f"ARG ERPNEXT_VERSION={latest_tag}",
+                      text,
+                      count=1,
+                      flags=re.MULTILINE,
+                  ),
+                  encoding="utf-8",
+              )
+              pub_wf = Path(".github/workflows/docker-publish.yml")
+              pub_text = pub_wf.read_text(encoding="utf-8")
+              pub_wf.write_text(
+                  re.sub(
+                      r'default:\s*"v16\.\d+\.\d+"',
+                      f'default: "{latest_tag}"',
+                      pub_text,
+                      count=1,
+                  ),
+                  encoding="utf-8",
+              )
+
+          gh_out = Path(__import__("os").environ["GITHUB_OUTPUT"])
+          gh_out.write_text(
+              f"changed={'true' if changed else 'false'}\n"
+              f"current={current_tag}\n"
+              f"latest={latest_tag}\n",
+              encoding="utf-8",
+          )
+          PY
+
+      - name: Create Pull Request for new ERPNext v16 base image
+        if: steps.check.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: "chore(docker): bump frappe/erpnext base image to ${{ steps.check.outputs.latest }}"
+          title: "chore(docker): upgrade base image from ${{ steps.check.outputs.current }} to ${{ steps.check.outputs.latest }}"
+          body: |
+            Detected new stable upstream release **`${{ steps.check.outputs.latest }}`** of `frappe/erpnext` (available on Docker Hub).
+
+            - Updated `docker/Containerfile` (`ARG ERPNEXT_VERSION`)
+            - Updated `.github/workflows/docker-publish.yml` default `workflow_dispatch` tag
+
+            Merging this PR will automatically rebuild and publish `ghcr.io/${{ github.repository }}:v16`.
+          branch: chore/bump-erpnext-base-image
+          delete-branch: true

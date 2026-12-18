@@ -26257,3 +26257,804 @@ msgstr "“{0}”将被移除。"
 #: flow/harness/ui/core/src/components/ApprovalCard.vue:65
 msgid "⏎ send · esc cancel"
 msgstr "⏎ 发送 · esc 取消"
+
+msgid "Printing"
+msgstr "打印"
+
+msgid "{0} M"
+msgstr "{0} 个月"
+
+msgid "{0} m"
+msgstr "{0} 分钟"
+
+msgid "{0} h"
+msgstr "{0} 小时"
+
+msgid "now"
+msgstr "刚刚"
+
+msgid "My own business"
+msgstr "我自己的企业"
+
+msgid "A company I work for"
+msgstr "我任职的公司"
+
+msgid "A client I'm consulting for"
+msgstr "我提供咨询的客户"
+
+msgid "Retail"
+msgstr "零售"
+
+msgid "Wholesale / Distribution"
+msgstr "批发 / 分销"
+
+msgid "E-commerce"
+msgstr "电子商务"
+
+msgid "Services / Consulting"
+msgstr "服务 / 咨询"
+
+msgid "Construction / Real Estate"
+msgstr "建筑 / 房地产"
+
+msgid "Technology / Software"
+msgstr "科技 / 软件"
+
+msgid "Healthcare"
+msgstr "医疗健康"
+
+msgid "Food & Beverage"
+msgstr "食品与饮料"
+
+msgid "Excel / Spreadsheets"
+msgstr "Excel / 电子表格"
+
+msgid "Nothing yet - starting fresh"
+msgstr "暂无 - 全新开始"
+
+msgid "Thank you"
+msgstr "谢谢"
+
+msgid "{0} is a table field. Use one of its fields instead, for example {1}."
+msgstr "{0} 是表字段。请改用其中的某个字段，例如 {1}。"
+
+msgid "Invalid Field"
+msgstr "无效字段"
+
+msgid "Jan"
+msgstr "1月"
+
+msgid "Feb"
+msgstr "2月"
+
+msgid "Mar"
+msgstr "3月"
+
+msgid "Apr"
+msgstr "4月"
+
+msgid "May"
+msgstr "5月"
+
+msgid "Jun"
+msgstr "6月"
+
+msgid "Jul"
+msgstr "7月"
+
+msgid "Aug"
+msgstr "8月"
+
+msgid "Sep"
+msgstr "9月"
+
+msgid "Oct"
+msgstr "10月"
+
+msgid "Nov"
+msgstr "11月"
+
+msgid "Dec"
+msgstr "12月"
+
+msgid "Login Failed"
+msgstr "登录失败"
+
+msgid "Login was cancelled or could not be completed. Please try again."
+msgstr "登录已取消或未能完成，请重试。"
+
+msgid "Expressions cannot use {0} of a document"
+msgstr "表达式不能使用单据的 {0}"
+
+msgid "Retry Task"
+msgstr "重试任务"
+
+msgid "Waiting for a worker to pick up this task..."
+msgstr "正在等待工作进程接收此任务..."
+
+msgid "Cancel Task"
+msgstr "取消任务"
+
+msgid "{0} sent an email on {1} {2}"
+msgstr "{0} 在 {1} {2} 发送了一封邮件"
+
+msgid "New Email on {0}"
+msgstr "{0} 有新邮件"
+
+msgid "You can only change emails you scheduled"
+msgstr "您只能修改自己预约的邮件"
+
+msgid "This email is no longer scheduled"
+msgstr "此邮件已不再处于预约状态"
+
+msgid "This email is already being sent"
+msgstr "此邮件正在发送中"
+
+msgid "An icon named {0} already ships with the desk, and it takes precedence."
+msgstr "桌面端已内置名为 {0} 的图标，且内置图标优先级更高。"
+
+msgid "Icon Name can only contain letters, numbers, hyphens and underscores"
+msgstr "图标名称只能包含字母、数字、连字符和下划线"
+
+msgid "Content must be a single <svg> element"
+msgstr "内容必须为单个 <svg> 元素"
+
+msgid "Toggle error details"
+msgstr "切换错误详情"
+
+msgid "Only Administrator can change this, in developer mode"
+msgstr "仅管理员可在开发者模式下修改此项"
+
+msgid "DocType files can only be written in developer mode."
+msgstr "仅可在开发者模式下写入 DocType 文件。"
+
+msgid "Length of {0} must be between {1} and {2}"
+msgstr "{0} 的长度必须在 {1} 到 {2} 之间"
+
+msgid "Invalid Length"
+msgstr "长度无效"
+
+msgid "Child Table {0} cannot have a Table field {1}"
+msgstr "子表 {0} 不能包含表格字段 {1}"
+
+msgid "Invalid Field Type"
+msgstr "无效字段类型"
+
+msgid "Document Naming Rule {0} already has the same priority and conditions"
+msgstr "单据编号规则 {0} 已存在相同的优先级和条件"
+
+msgid "Duplicate Naming Rule"
+msgstr "编号规则重复"
+
+msgid "Set Print Defaults"
+msgstr "设置打印默认值"
+
+msgid "Selected Print Format is invalid for this Report."
+msgstr "所选打印格式对此报表无效。"
+
+msgid "SMS could not be sent to {0}"
+msgstr "无法向 {0} 发送短信"
+
+msgid "For more information, see the {0}."
+msgstr "有关详细信息，请参阅 {0}。"
+
+msgid "{0} is not a valid email address."
+msgstr "{0} 不是有效的电子邮件地址。"
+
+msgid "My Filter"
+msgstr "我的筛选器"
+
+msgid "{0} is not a sidebar of {1}."
+msgstr "{0} 不是 {1} 的侧边栏。"
+
+msgid "{0} is not a sidebar."
+msgstr "{0} 不是侧边栏。"
+
+msgid "Name the sidebar to customize."
+msgstr "请指定要自定义的侧边栏名称。"
+
+msgid "Someone saved this sidebar after you opened it. Reload it and make your change again."
+msgstr "在您打开此侧边栏后，已有其他人保存了更改。请重新加载后再进行修改。"
+
+msgid "Sidebar Changed"
+msgstr "侧边栏已更改"
+
+msgid "This sidebar was changed for everyone after you opened it. Reload it and make your change again."
+msgstr "在您打开此侧边栏后，所有用户的共享侧边栏已被修改。请重新加载后再进行修改。"
+
+msgid "You need the {0} role to move this sidebar's layer for everyone."
+msgstr "您需要 {0} 角色才能为所有用户移动此侧边栏的层级。"
+
+msgid "A customization needs the sidebar or the module it changes."
+msgstr "自定义配置需要指定其修改的侧边栏或模块。"
+
+msgid "{0} items cannot be added to this sidebar."
+msgstr "无法将 {0} 项添加到此侧边栏。"
+
+msgid "Untyped"
+msgstr "未指定类型"
+
+msgid "Item Type Not Allowed"
+msgstr "不允许的项目类型"
+
+msgid "You need the {0} role to change this sidebar for everyone."
+msgstr "您需要 {0} 角色才能为所有用户修改此侧边栏。"
+
+msgid "{0} is not a layer. A sidebar has a user layer and a site layer."
+msgstr "{0} 不是有效层级。侧边栏包含用户层和站点层。"
+
+msgid "Log in to customize this sidebar."
+msgstr "请登录后再自定义此侧边栏。"
+
+msgid "{0} is on this sidebar more than once. Remove one of them and save again."
+msgstr "{0} 在此侧边栏中重复出现。请移除其中一个后再保存。"
+
+msgid "Item Already on the Sidebar"
+msgstr "侧边栏中已存在该项目"
+
+msgid "An arrangement is a list of items."
+msgstr "排列配置应为项目列表。"
+
+msgid "Not an Arrangement"
+msgstr "无效的排列配置"
+
+msgid "Row {0}: {1} items belong to another app's sidebars."
+msgstr "第 {0} 行：{1} 项属于其他应用的侧边栏。"
+
+msgid "Row {0}: {1} cannot be a key. Keys are unique within a sidebar and hold no |."
+msgstr "第 {0} 行：{1} 不能作为键名。键名在侧边栏内必须唯一且不能包含 |。"
+
+msgid "Invalid Key"
+msgstr "无效键名"
+
+msgid "{0} is reserved. Pick another name."
+msgstr "{0} 为保留名称，请选择其他名称。"
+
+msgid "visit the workspace"
+msgstr "访问工作区"
+
+msgid "You need to be Workspace Manager to move this layer to another user."
+msgstr "您需要拥有工作区管理员（Workspace Manager）角色才能将此层级移至其他用户。"
+
+msgid "Session Retention Days can be at most {0}."
+msgstr "会话保留天数最多不能超过 {0} 天。"
+
+msgid "Invalid Session Retention Days"
+msgstr "会话保留天数无效"
+
+msgid "Connection Failed"
+msgstr "连接失败"
+
+msgid "Only a Frappe Cloud trial can send feedback to Frappe."
+msgstr "仅 Frappe Cloud 试用版可以向 Frappe 发送反馈。"
+
+msgid "{0} is not installed on this site."
+msgstr "此站点未安装 {0}。"
+
+msgid "Google Contacts - Could not import a contact"
+msgstr "Google 通讯录 - 无法导入联系人"
+
+msgid "{0} Google Contacts could not be imported, see the Error Log."
+msgstr "有 {0} 个 Google 联系人无法导入，请查看错误日志。"
+
+msgid "The MCP scope must be used by itself."
+msgstr "MCP 权限范围必须单独使用。"
+
+msgid "These users would share an email: {0}. Change their emails so that each one is unique, then run migrate again."
+msgstr "以下用户将共用同一邮箱：{0}。请修改这些用户的邮箱使其各自唯一，然后重新运行 migrate。"
+
+msgid "Administrator won't get mail until it has a real address."
+msgstr "在设置真实邮箱地址前，Administrator 将无法接收邮件。"
+
+msgid "Administrator can still sign in with the authenticator app, but resetting Administrator's two-factor authentication needs a real email address. Set one, such as {0}."
+msgstr "Administrator 仍可使用身份验证器应用登录，但重置 Administrator 的双重身份验证需要真实邮箱地址。请设置一个邮箱，例如 {0}。"
+
+msgid "Administrator's two-factor authentication codes are sent by email, so Administrator can't sign in until it has a real email address. Sign in as Administrator without 2FA (e.g. {0}) and set one, such as {1}."
+msgstr "Administrator 的双重身份验证代码通过邮件发送，因此在设置真实邮箱地址前无法登录。请在不启用 2FA 的情况下以 Administrator 身份登录（例如 {0}）并设置邮箱，例如 {1}。"
+
+msgid "Migrate Print Designer Formats"
+msgstr "迁移 Print Designer 格式"
+
+msgid "Convert All"
+msgstr "全部转换"
+
+msgid "Converting turns a Print Designer format into a print format editor format with the same name, so everything that prints with it keeps working. Convert shows both side by side first."
+msgstr "转换会将 Print Designer 格式转为同名的打印格式编辑器格式，确保所有使用它的打印功能继续正常工作。点击“转换”会先并排对比显示两者。"
+
+msgid "Nothing to migrate"
+msgstr "无需迁移"
+
+msgid "This site has no Print Designer formats."
+msgstr "此站点没有 Print Designer 格式。"
+
+msgid "Converted to {0}"
+msgstr "已转换为 {0}"
+
+msgid "Still used: {0}"
+msgstr "仍在使用：{0}"
+
+msgid "Use Copy"
+msgstr "使用副本"
+
+msgid "Delete Design"
+msgstr "删除设计"
+
+msgid "Convert"
+msgstr "转换"
+
+msgid "Convert {0}"
+msgstr "转换 {0}"
+
+msgid "Print Designer"
+msgstr "Print Designer"
+
+msgid "After converting"
+msgstr "转换后"
+
+msgid "Converted {0}"
+msgstr "已转换 {0}"
+
+msgid "{0} now prints with {1}"
+msgstr "{0} 现已使用 {1} 打印"
+
+msgid "Delete the Print Designer design of <b>{0}</b>?"
+msgstr "确定要删除 <b>{0}</b> 的 Print Designer 设计吗？"
+
+msgid "Deleted the Print Designer design of {0}"
+msgstr "已删除 {0} 的 Print Designer 设计"
+
+msgid "Converted with changes"
+msgstr "已转换（含更改）"
+
+msgid "Convert every Print Designer format on this list?"
+msgstr "确定要转换此列表中的所有 Print Designer 格式吗？"
+
+msgid "Converted 1 format"
+msgstr "已转换 1 个格式"
+
+msgid "Converted {0} formats"
+msgstr "已转换 {0} 个格式"
+
+msgid "Some formats were not converted"
+msgstr "部分格式未转换"
+
+msgid "{0}. The details are in the Error Log."
+msgstr "{0}。详情请查看错误日志。"
+
+msgid "Upgrade to continue."
+msgstr "请升级以继续使用。"
+
+msgid "partners"
+msgstr "合作伙伴"
+
+msgid "Please upgrade for uninterrupted services. Take help from our {0} to get started."
+msgstr "请升级以确保持续稳定的服务。如需协助快速上手，请联系我们的{0}。"
+
+msgid "Upgrade"
+msgstr "升级"
+
+msgid "Trial ends today"
+msgstr "试用将于今日结束"
+
+msgid "Trial ends in 1 day"
+msgstr "试用还剩 1 天结束"
+
+msgid "Trial ends in {0} days"
+msgstr "试用还剩 {0} 天结束"
+
+msgid "Your trial ends today"
+msgstr "您的试用将于今日结束"
+
+msgid "Your trial ends in 1 day"
+msgstr "您的试用还剩 1 天结束"
+
+msgid "Your trial ends in {0} days"
+msgstr "您的试用还剩 {0} 天结束"
+
+msgid "{0} has no page to open."
+msgstr "{0} 没有可打开的页面。"
+
+msgid "Domains"
+msgstr "业务领域"
+
+msgid "Places"
+msgstr "位置"
+
+msgid "Administration"
+msgstr "系统管理"
+
+msgid "{0}: a grid of icons you can arrange, which is what you use today."
+msgstr "{0}：可自由排列的图标网格，即您当前使用的界面。"
+
+msgid "{0}: your modules sit in a dock, and each one has its own sidebar."
+msgstr "{0}：您的模块位于程序坞中，每个模块都有独立的侧边栏。"
+
+msgid "Viewing {0} ({1}). Editing is off."
+msgstr "正在查看 {0}（{1}）。编辑功能已关闭。"
+
+msgid "You cannot read {0} documents, so there is nothing to preview"
+msgstr "您无权读取 {0} 文档，因此没有可预览的内容"
+
+msgid "File \"{0}\" was skipped because only {1} uploads are allowed for DocType \"{2}\""
+msgstr "已跳过文件“{0}”，因为单据类型“{2}”最多只允许上传 {1} 个文件"
+
+msgid "File \"{0}\" was skipped because only {1} uploads are allowed"
+msgstr "已跳过文件“{0}”，因为最多只允许上传 {1} 个文件"
+
+msgid "File \"{0}\" was skipped because size exceeds {1} MB"
+msgstr "已跳过文件“{0}”，因为文件大小超过 {1} MB"
+
+msgid "Skip all rows"
+msgstr "跳过所有行"
+
+msgid "QZ Tray Connection Active!"
+msgstr "QZ Tray 连接已激活！"
+
+msgid "Save as Template"
+msgstr "另存为模板"
+
+msgid "Apply template <strong>{0}</strong>? This will modify the current document."
+msgstr "确定要应用模板 <strong>{0}</strong> 吗？此操作将修改当前文档。"
+
+msgid "Replace template <strong>{0}</strong> with the current form values? This cannot be undone."
+msgstr "确定要用当前表单值替换模板 <strong>{0}</strong> 吗？此操作无法撤销。"
+
+msgid "No data to save. Change at least one field first."
+msgstr "没有可保存的数据。请先至少修改一个字段。"
+
+msgid "Template <strong>{0}</strong> updated"
+msgstr "模板 <strong>{0}</strong> 已更新"
+
+msgid "Delete template <strong>{0}</strong>?"
+msgstr "确定要删除模板 <strong>{0}</strong> 吗？"
+
+msgid "Template <strong>{0}</strong> deleted"
+msgstr "模板 <strong>{0}</strong> 已删除"
+
+msgid "Please enter a template name"
+msgstr "请输入模板名称"
+
+msgid "No data to save. Change at least one field before saving."
+msgstr "没有可保存的数据。保存前请先至少修改一个字段。"
+
+msgid "Template <strong>{0}</strong> saved"
+msgstr "模板 <strong>{0}</strong> 已保存"
+
+msgid "No saved templates. Try saving the current form as a template."
+msgstr "暂无已保存的模板。可尝试将当前表单另存为模板。"
+
+msgid "Replace with current form values"
+msgstr "用当前表单值替换"
+
+msgid "Open template"
+msgstr "打开模板"
+
+msgid "Delete template"
+msgstr "删除模板"
+
+msgid "Delete {0}"
+msgstr "删除 {0}"
+
+msgid "Template not found"
+msgstr "未找到模板"
+
+msgid "Template <strong>{0}</strong> applied"
+msgstr "模板 <strong>{0}</strong> 已应用"
+
+msgid "Template applied"
+msgstr "模板已应用"
+
+msgid "Remove this file from review?"
+msgstr "确定要将此文件从审核中移除吗？"
+
+msgid "Column width cannot be saved because Disable Scrolling is enabled in List Settings"
+msgstr "无法保存列宽，因为列表设置中已启用“禁用滚动”"
+
+msgid "MCP guide"
+msgstr "MCP 指南"
+
+msgid "Manage your preferences"
+msgstr "管理您的偏好设置"
+
+msgid "Connect AI"
+msgstr "连接 AI"
+
+msgid "Let AI agents such as Claude or ChatGPT work on this site for you."
+msgstr "让 Claude 或 ChatGPT 等 AI 智能体在此站点上为您工作。"
+
+msgid "MCP"
+msgstr "MCP"
+
+msgid "Connect AI clients that support MCP. For more information, see the {0}."
+msgstr "连接支持 MCP 的 AI 客户端。更多信息请参阅{0}。"
+
+msgid "Add this URL as a remote MCP server in your AI client:"
+msgstr "将此 URL 作为远程 MCP 服务器添加到您的 AI 客户端："
+
+msgid "The client opens the login page of this site and asks you to allow access."
+msgstr "客户端将打开此站点的登录页面，并请求您授权访问。"
+
+msgid "added"
+msgstr "已添加"
+
+msgid "removed"
+msgstr "已移除"
+
+msgid "Background Tasks"
+msgstr "后台任务"
+
+msgid "{0} queued"
+msgstr "{0} 已排队"
+
+msgid "{0} started"
+msgstr "{0} 已开始"
+
+msgid "No background tasks"
+msgstr "暂无后台任务"
+
+msgid "Looks like there are no background tasks running or completed recently."
+msgstr "近期似乎没有正在运行或已完成的后台任务。"
+
+msgid "View All Tasks"
+msgstr "查看全部任务"
+
+msgid "This document is locked"
+msgstr "此文档已锁定"
+
+msgid "Permissions have been customized."
+msgstr "权限已自定义。"
+
+msgid "No invoices yet"
+msgstr "暂无发票"
+
+msgid "Create your first invoice to get started."
+msgstr "创建您的第一张发票以开始使用。"
+
+msgid "Add more now"
+msgstr "立即添加更多"
+
+msgid "Importing"
+msgstr "正在导入"
+
+msgid "Backing up"
+msgstr "正在备份"
+
+msgid "Add Invoice"
+msgstr "添加发票"
+
+msgid "Half Day"
+msgstr "半天"
+
+msgid "Quarter Day"
+msgstr "四分之一天"
+
+msgid "Move to"
+msgstr "移至"
+
+msgid "Move to {0}"
+msgstr "移至 {0}"
+
+msgid "Add assignee"
+msgstr "添加指派人"
+
+msgid "Unassign"
+msgstr "取消指派"
+
+msgid "Unassign {0} from {1}?"
+msgstr "确定从 {1} 取消指派 {0} 吗？"
+
+msgid "Unassigned {0}"
+msgstr "已取消指派 {0}"
+
+msgid "My Action"
+msgstr "我的操作"
+
+msgid "My Bulk"
+msgstr "我的批量操作"
+
+msgid "Delete the version {0}? This cannot be undone."
+msgstr "确定删除版本 {0} 吗？此操作无法撤销。"
+
+msgid "+ {0} more rows in this document — all print in the real output"
+msgstr "此单据还有 +{0} 行——实际输出时会全部打印"
+
+msgid "Party Type must be Customer or Supplier"
+msgstr "往来方类型必须为客户或供应商"
+
+msgid "Currency must be same as {0} {1} ({2})"
+msgstr "币种必须与 {0} {1} ({2}) 一致"
+
+msgid "Note: System will not check over-delivery and over-booking for Item {0} as quantity or amount is 0"
+msgstr "注意：由于数量或金额为 0，系统不会检查物料 {0} 的超额交货和超额记账"
+
+msgid "Cannot change Report Type of {0} while the GL Entry Processing Status of Period Closing Voucher {1} is {2}. Try again after it is Completed."
+msgstr "当期末结账凭证 {1} 的总账分录处理状态为 {2} 时，无法更改 {0} 的报表类型。请在其状态变为已完成之后重试。"
+
+msgid "Cannot change Report Type of {0} from {1} to {2} because Period Closing Voucher {3} has closed a period with ledger entries of the account or its child accounts. Cancel {3} and the Period Closing Vouchers after it, starting with the latest, and try again."
+msgstr "无法将 {0} 的报表类型从 {1} 更改为 {2}，因为期末结账凭证 {3} 已结账了包含该科目或其子科目的分类账分录的期间。请从最新的凭证开始，作废 {3} 及其之后的期末结账凭证，然后重试。"
+
+msgid "Note: On checking Is Mandatory the accounting dimension will become mandatory against that specific account for all accounting transactions"
+msgstr "注意：勾选“是否必填”后，该核算维度在所有会计交易中对该特定科目都将成为必填项"
+
+msgid "Requesting payment against {0} {1} for amount {2}"
+msgstr "正在针对 {0} {1} 请求付款，金额为 {2}"
+
+msgid "Make Payment"
+msgstr "立即付款"
+
+msgid "If you have any questions, please get back to us."
+msgstr "如有任何疑问，请随时与我们联系。"
+
+msgid "Thank you for your business!"
+msgstr "感谢您的惠顾！"
+
+msgid "Calendar Event is set by the appointment and cannot be set by hand."
+msgstr "日历事件由预约自动设置，无法手动设置。"
+
+msgid "Boms"
+msgstr "BOM（物料清单）"
+
+msgid "Job Card {0} has no running time log. Start the job, or add a time log with a From Time, then complete it."
+msgstr "工序流转卡 {0} 没有正在运行的工时记录。请开始该工序，或添加一条包含开始时间的工时记录后再完成。"
+
+msgid "No Running Time Log"
+msgstr "无正在运行的工时记录"
+
+msgid "You do not have permission to create {0}."
+msgstr "您没有创建 {0} 的权限。"
+
+msgid "Go Back"
+msgstr "返回"
+
+msgid "You are about to permanently delete data for {0} entries for company {1}."
+msgstr "您即将永久删除公司 {1} 的 {0} 条记录数据。"
+
+msgid "Only records belonging to {0} will be deleted"
+msgstr "仅会删除属于 {0} 的记录"
+
+msgid "Row #{0}: Only {1} {2} of {3} returned in {4} can still be credited. Invoices or credit notes of {5} already cover the rest."
+msgstr "第 #{0} 行：{4} 中退回的 {3} 仅剩 {1} {2} 可开具贷项通知单。其余部分已被 {5} 的发票或贷项通知单冲抵。"
+
+msgid "To use Serial / Batch feature, enable {0} in {1}."
+msgstr "要使用序列号 / 批次功能，请在 {1} 中启用 {0}。"
+
+msgid "Row #{0}: {1} {2} must be in the company currency {3}."
+msgstr "第 #{0} 行：{1} {2} 必须使用公司本位币 {3}。"
+
+msgid "Finished Good Quantity {0} is more than the {1} that the returned components cover. Set it to {1} or less."
+msgstr "产成品数量 {0} 超过了退回组件可覆盖的数量 {1}。请将其设置为 {1} 或更少。"
+
+msgid "Grey"
+msgstr "灰色"
+
+msgid "New Card"
+msgstr "新建卡片"
+
+msgid "Existing Card"
+msgstr "现有卡片"
+
+msgid "Existing Chart"
+msgstr "现有图表"
+
+msgid "Non-numeric"
+msgstr "非数值"
+
+msgid "Sample Template"
+msgstr "示例模板"
+
+msgid "Missing Accounts"
+msgstr "缺失科目"
+
+msgid "Filtered Accounts"
+msgstr "已筛选科目"
+
+msgid "Account Breakdown"
+msgstr "科目明细"
+
+msgid "Growth"
+msgstr "增长"
+
+msgid "--Select a group--"
+msgstr "--请选择分组--"
+
+msgid "--Select a period--"
+msgstr "--请选择期间--"
+
+msgid "In Location"
+msgstr "所在位置"
+
+msgid "Creation Date"
+msgstr "创建日期"
+
+msgid "Planned Date"
+msgstr "计划日期"
+
+msgid "Territory Wise"
+msgstr "按地区"
+
+msgid "Last 6 months"
+msgstr "最近 6 个月"
+
+msgid "All Companies"
+msgstr "所有公司"
+
+msgid "Enabled Items only"
+msgstr "仅已启用物料"
+
+msgid "Disabled Items only"
+msgstr "仅已禁用物料"
+
+msgid "Where Used"
+msgstr "使用位置"
+
+msgid "Backward"
+msgstr "向后"
+
+msgid "Custom Icon"
+msgstr "自定义图标"
+
+msgid "Icon Name"
+msgstr "图标名称"
+
+msgid "SVG"
+msgstr "SVG"
+
+msgid "MCP Access Role"
+msgstr "MCP 访问角色"
+
+msgid "Additional Allowed MCP Roles"
+msgstr "其他允许的 MCP 角色"
+
+msgid "Roles That Customize For Everyone"
+msgstr "可为所有人自定义的角色"
+
+msgid "Not a Desk Shell"
+msgstr "非桌面外壳"
+
+msgid "Allowed Item Types"
+msgstr "允许的项类型"
+
+msgid "Sidebar Allowed Item Type"
+msgstr "侧边栏允许的项类型"
+
+msgid "Overrides"
+msgstr "覆盖"
+
+msgid "Anchors"
+msgstr "锚点"
+
+msgid "Sidebar Item Type"
+msgstr "侧边栏项类型"
+
+msgid "Permission Rule"
+msgstr "权限规则"
+
+msgid "Readable DocType"
+msgstr "可读文档类型"
+
+msgid "Permitted Page"
+msgstr "允许访问的页面"
+
+msgid "Derived From Children"
+msgstr "派生自子项"
+
+msgid "Always Visible"
+msgstr "始终可见"
+
+msgid "Addable"
+msgstr "可添加"
+
+msgid "Session Retention Days"
+msgstr "会话保留天数"
+
+msgid "POS-CLO-"
+msgstr "POS-CLO-"
+
+msgid "PMO-"
+msgstr "PMO-"
+
+msgid "DT-"
+msgstr "DT-"
+
+msgid "HR-EMP-"
+msgstr "HR-EMP-"
